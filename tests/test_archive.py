@@ -4,10 +4,15 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import pytest
 
 from analysis import Config, load_prices, signal_and_backtest, _trades_for_interval
 
 ROOT = Path(__file__).resolve().parents[1]
+pytestmark = pytest.mark.skipif(
+    not (ROOT / "nq_daily.csv").exists(),
+    reason="nq_daily.csv is not redistributed; save the public archive as nq_daily.csv to run these checks",
+)
 SNAPSHOT_SHA256 = "c5563a6133f4d31062ebc708b4d183407cbdd4eb5b0f3e48dc79c151968ddfea"
 
 

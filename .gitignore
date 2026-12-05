@@ -7,5 +7,6 @@ __pycache__/
 .DS_Store
 
 # Evidence and reproducible research outputs are intentionally NOT ignored.
-# Review the third-party price archive's redistribution terms before
-# publishing nq_daily.csv to a public GitHub repository.
+# The third-party price file is deliberately not committed (no licence on the
+# source repo, Yahoo terms limit redistribution). Save it locally as nq_daily.csv.
+nq_daily.csv

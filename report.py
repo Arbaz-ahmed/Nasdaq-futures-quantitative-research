@@ -103,7 +103,7 @@ def create_report(out_file:str|Path,metrics:dict|None=None,daily:pd.DataFrame|No
        P('Daily trend-following strategy, transaction-cost model, chronological evaluation and data-quality audit.','subtitle'),
        HRFlowable(width='100%',thickness=1,color=TEAL,spaceAfter=12)]
     if metrics is None or daily is None:
-        s += [P('Status: methodology only','h'),P('Real historical results have not been supplied. Run python run.py --csv nq_daily.csv to generate a completed findings report. No returns are invented.'),
+        s += [P('Status: methodology only','h'),P('Real historical results have not been supplied. Run python run.py to generate a completed findings report. No returns are invented.'),
               P('The data model has documented roll and point-in-time limitations.','p')]
         doc.build(s,onFirstPage=draw_header,onLaterPages=draw_header);return p
     m=metrics; data=m['data'];st=m['out_of_sample_strategy'];bm=m['out_of_sample_benchmark']
@@ -164,7 +164,7 @@ def create_report(out_file:str|Path,metrics:dict|None=None,daily:pd.DataFrame|No
           Spacer(1,2*mm),
           P('Flags are screening alerts, not confirmed bad prices. Several of the largest daily movements occur during March 2020 and April 2025; these could reflect volatile markets, contract transitions, data construction or combinations of them. This project does <b>not</b> independently verify which. The numerical results therefore remain indicative and cannot be claimed to be fully roll-safe.'),
           P('Data representation','h'),
-          P('The packaged CSV reproduces the public archive\'s daily Date/Open/High/Low/Close/Volume records, rounding OHLC prices to two decimals. This cent rounding makes it a <b>derived snapshot</b>, not byte-identical source data. The original is available at github.com/Chief-rich/nasdaq100-data/blob/main/data/nq_daily/history.csv. The packaged derived series was cross-checked against the archive to cent precision using a whole-series rolling checksum.'),]
+          P('The results use the public archive\'s daily Date/Open/High/Low/Close/Volume records for NQ=F, retrieved on 2026-11-12 and rounded to cents. The price file itself is not redistributed here; download it from github.com/Chief-rich/nasdaq100-data/blob/main/data/nq_daily/history.csv. A fresh download will include newer bars, so figures can differ slightly from the published ones. The SHA-256 of the exact snapshot used is stored in outputs/metrics.json.'),]
     s += [PageBreak(),P('REPRODUCIBILITY  /  MODEL GOVERNANCE','eyebrow'),
           P('Execution design, sensitivity<br/>and limitations','title'),
           P('01 - Return construction and terminal treatment','h'),
@@ -181,7 +181,7 @@ def create_report(out_file:str|Path,metrics:dict|None=None,daily:pd.DataFrame|No
           table([['Action','Location / command'],
                 ['Install','python -m pip install -r requirements.txt'],
                 ['Test terminal trade accounting','python -m pytest -q'],
-                ['Run archived snapshot','python run.py --csv nq_daily.csv'],
+                ['Rerun on the public archive','python run.py (downloads the data)'],
                 ['Review underlying observations','outputs/daily_backtest.csv; outputs/closed_trades.csv'],
                 ['See visual research dashboard','Open_Dashboard.html or outputs/dashboard_results.html'],
                 ['Review flagged dates','outputs/data_quality_flags.csv']],

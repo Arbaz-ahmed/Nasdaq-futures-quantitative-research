@@ -11,7 +11,7 @@
 - **`Open_Dashboard.html`**: finished interactive dashboard with actual simulated model results, not a blank CSV importer; works offline.
 - **`Research_Brief.pdf`**: 4-page findings report (real statistics, strategy-versus-benchmark chart, year-by-year attribution, interpretation and data caveats).
 - **`outputs/Research_Results.pdf`** and **`outputs/dashboard_results.html`**: automatically reproducible results copies.
-- **`nq_daily.csv`**: packaged, date-stamped real OHLCV data reconstructed from the public historical archive, prices represented to two decimal places. No generated or fictitious market observations.
+- **Price data**: not included in this repo. `run.py` downloads the public NQ=F history (see Data origin below). The results shown here were produced from a real 2019-01-02 to 2026-11-11 snapshot, with no generated or fictitious market observations.
 - **`outputs/metrics.json`**, **`outputs/daily_backtest.csv`**, **`outputs/closed_trades.csv`**, **`outputs/annual_results.csv`** and **`outputs/data_quality_flags.csv`**: underlying numerical evidence.
 
 ### Key results (2023-01-01 through 2026-11-11; last source observation 2026-11-11)
@@ -28,7 +28,7 @@
 
 The model showed +$49,815 in 2023, +$85,000 in 2024, +$11,720 in 2025, and -$77,385 in 2026 to date. The 2026 decline is a material driver of underperformance. Transaction-cost sensitivity at $0, $7.50, $15 and $30 per side is included.
 
-## Re-run the entire project on the included data
+## Re-run the entire project
 
 From the unzipped project folder in Windows PowerShell:
 
@@ -36,7 +36,7 @@ From the unzipped project folder in Windows PowerShell:
 py -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m pytest -q
-.\.venv\Scripts\python.exe run.py --csv nq_daily.csv
+.\.venv\Scripts\python.exe run.py
 ```
 
 If you prefer an existing Python environment:
@@ -44,24 +44,24 @@ If you prefer an existing Python environment:
 ```powershell
 python -m pip install -r requirements.txt
 python -m pytest -q
-python run.py --csv nq_daily.csv
+python run.py
 ```
 
 The complete report, dashboard and CSV outputs are regenerated. `Open_Dashboard.html` and `Research_Brief.pdf` are also updated from the run. `START_HERE.bat` opens the finished dashboard without running the backtest.
 
-To use the latest public remote CSV instead of the frozen 2026-11-11 data snapshot:
+`run.py` downloads the latest public CSV, which is the same source as this command:
 
 ```powershell
 python run.py --csv "https://raw.githubusercontent.com/Chief-rich/nasdaq100-data/main/data/nq_daily/history.csv"
 ```
 
-**Important:** This source is a third-party Yahoo-derived dataset and may change; updated runs can produce different figures. Cite the data date and preserve the snapshot rather than pretending the data is unchanged.
+**Important:** This source is a third-party Yahoo-derived dataset and may change. A fresh run includes bars after 2026-11-11, so its figures will differ a little from the published ones. The published dashboard, PDF and `outputs/` files are from the 2026-11-11 snapshot. I haven't included the raw price file because the source repo has no licence and Yahoo's terms limit redistribution.
 
 ## Data origin, integrity and warnings
 
 - Original public source: <https://github.com/Chief-rich/nasdaq100-data/blob/main/data/nq_daily/history.csv>, published as Yahoo Finance-derived ticker `NQ=F` and archived by a third party. The repository documents the instrument and fields but does not establish an exchange-authenticated, historical point-in-time contract chain or a verified roll-adjustment policy.
-- Included data: 1,980 observed bars from **2019-01-02 to 2026-11-11**. Date, open, close, high, low and volume values were retrieved from the archive on 2026-11-12. All OHLC prices were rounded to cents for transfer/packaging; thus this is a derived snapshot, not a byte-identical original. Volume and dates were retained. The whole derived history was checked against the source after cent rounding using a row-ordered checksum; inspection samples were also matched.
-- Packaged CSV SHA-256: `c5563a6133f4d31062ebc708b4d183407cbdd4eb5b0f3e48dc79c151968ddfea`.
+- Data used for the published results: 1,980 observed bars from **2019-01-02 to 2026-11-11**. Date, open, close, high, low and volume values were retrieved from the archive on 2026-11-12. All OHLC prices were rounded to cents for transfer/packaging; thus this is a derived snapshot, not a byte-identical original. Volume and dates were retained. The whole derived history was checked against the source after cent rounding using a row-ordered checksum; inspection samples were also matched.
+- SHA-256 of the snapshot used for the published results: `c5563a6133f4d31062ebc708b4d183407cbdd4eb5b0f3e48dc79c151968ddfea`.
 - Screening flagged **16 sessions with unusually large gaps** and **30 bars with off-tick OHLC values**, including high-volatility periods in March 2020 and April 2025. The flags are not proof of an erroneous contract roll. See `outputs/data_quality_flags.csv`.
 - **Unverified roll mechanics make all P&L estimates illustrative.** Underlying futures may have been rolled on dates not known to this study; artificial price discontinuities could bias modelled returns. Separate contract-level history, point-in-time back-adjustment, an explicit roll schedule and fill simulation would be needed for a stronger claim.
 - No audited fills, intraday stop/limit executions, collateral interest, margin liquidation, taxes, full exchange fee schedule, roll execution slippage or capacity model. The $250k is a fixed reference account, not an assumption about the exchange's initial margin requirement.
@@ -97,7 +97,6 @@ Test fixtures under `tests/` use **explicitly synthetic** prices for numerical u
 NASDAQ_Futures_Research_Project/
 ├── Open_Dashboard.html         # Finished, interactive offline results dashboard
 ├── Research_Brief.pdf          # Finished four-page findings-led research PDF
-├── nq_daily.csv                # Real sourced daily OHLCV data, cent-quantized snapshot
 ├── analysis.py                 # Source validation, risk analysis, strategy, closed ledger
 ├── report.py                   # Reproducible PDF report and matplotlib chart
 ├── run.py                      # Deterministic pipeline, Plotly dashboard, results files
