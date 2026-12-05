@@ -104,7 +104,11 @@ NASDAQ_Futures_Research_Project/
 ├── requirements.txt
 ├── START_HERE.bat
 ├── PORTFOLIO_PRESENTATION.md
-├── tests/test_analysis.py
+├── conftest.py
+├── .github/workflows/tests.yml   # runs pytest on every push
+├── tests/
+│   ├── test_analysis.py
+│   └── test_archive.py
 └── outputs/
     ├── annual_results.csv
     ├── closed_trades.csv
